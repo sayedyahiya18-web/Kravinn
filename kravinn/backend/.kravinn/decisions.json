@@ -1,0 +1,1060 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "key": "library:cors-policy",
+      "decisionId": "dec_a917d68",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Cross-origin access is controlled by cors",
+      "summary": "cors decides which other sites may call this server from a browser. One file uses it: src/index.ts.",
+      "type": "Security",
+      "slot": "cors-policy",
+      "subject": "cors",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.49,
+      "confidencePercent": 49,
+      "risk": "high",
+      "riskReasons": [
+        "It sits in security-related code.",
+        "No tests cover it, so a regression would go unnoticed.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-21T21:44:05.238207",
+      "updatedAt": "2026-09-01T19:49:37.563698",
+      "detectedAt": "2026-08-21T21:44:05.238207",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "cors",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "cors: 2.8.5",
+          "timestamp": "2026-08-21T21:44:05.214895",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/index.ts",
+          "description": "src/index.ts imports cors",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [
+        "src/index.ts"
+      ],
+      "affectedModules": [
+        "src"
+      ],
+      "affectedDependencies": [
+        "cors"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "cors decides which other sites may call this server from a browser.",
+      "consequences": "1 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.238207",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:configuration",
+      "decisionId": "dec_33900cf8",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Settings are loaded by dotenv",
+      "summary": "dotenv reads configuration from the environment, so nothing sensitive is written into the code. One file uses it: src/index.ts.",
+      "type": "Project Configuration",
+      "slot": "configuration",
+      "subject": "dotenv",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.49,
+      "confidencePercent": 49,
+      "risk": "medium",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-21T21:44:05.241263",
+      "updatedAt": "2026-09-01T19:49:37.563698",
+      "detectedAt": "2026-08-21T21:44:05.241263",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "dotenv",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "dotenv: 16.4.7",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/index.ts",
+          "description": "src/index.ts imports dotenv",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [
+        "src/index.ts"
+      ],
+      "affectedModules": [
+        "src"
+      ],
+      "affectedDependencies": [
+        "dotenv"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "dotenv reads configuration from the environment, so nothing sensitive is written into the code.",
+      "consequences": "1 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:server-framework",
+      "decisionId": "dec_3d538b4f",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Web requests are served by express",
+      "summary": "Incoming requests are received and routed by express. 3 files use it, including src/index.ts and src/services/token_meter_proxy.ts.",
+      "type": "Framework",
+      "slot": "server-framework",
+      "subject": "express",
+      "dimension": "code",
+      "status": "verified",
+      "statusLabel": "Verified",
+      "approvalStatus": "none",
+      "confidence": 0.77,
+      "confidencePercent": 77,
+      "risk": "low",
+      "riskReasons": [
+        "It is contained, well covered, and touches nothing sensitive."
+      ],
+      "createdAt": "2026-08-21T21:44:05.241263",
+      "updatedAt": "2026-09-01T19:49:37.563698",
+      "detectedAt": "2026-08-21T21:44:05.241263",
+      "lastVerifiedAt": "2026-09-01T19:49:37.563698",
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "express",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "express: 4.21.2",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/index.ts",
+          "description": "src/index.ts imports express",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/services/token_meter_proxy.ts",
+          "description": "src/services/token_meter_proxy.ts imports express",
+          "timestamp": "2026-08-30T18:36:29.136645",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "test/token_meter_proxy.test.ts",
+          "description": "test/token_meter_proxy.test.ts imports express",
+          "timestamp": "2026-08-30T18:36:29.136645",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "test/token_meter_proxy.test.ts",
+          "description": "test/token_meter_proxy.test.ts exercises express",
+          "timestamp": "2026-08-30T18:36:29.136645",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 5,
+      "affectedFiles": [
+        "src/index.ts",
+        "src/services/token_meter_proxy.ts",
+        "test/token_meter_proxy.test.ts"
+      ],
+      "affectedModules": [
+        "src",
+        "src/services",
+        "test"
+      ],
+      "affectedDependencies": [
+        "express"
+      ],
+      "affectedTests": [
+        "test/token_meter_proxy.test.ts"
+      ],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Incoming requests are received and routed by express.",
+      "consequences": "3 files would need rewriting if this were replaced.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        },
+        {
+          "at": "2026-08-30T18:36:29.157413",
+          "event": "Status moved from Possible to Verified (77% confidence, 5 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:realtime",
+      "decisionId": "dec_22f96e58",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Live updates stream through ws",
+      "summary": "ws holds a socket open so changes reach clients as they happen. One file uses it: src/index.ts.",
+      "type": "Architecture",
+      "slot": "realtime",
+      "subject": "ws",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.49,
+      "confidencePercent": 49,
+      "risk": "medium",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-21T21:44:05.241263",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-21T21:44:05.241263",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "ws",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "ws: 8.18.0",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/index.ts",
+          "description": "src/index.ts imports ws",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [
+        "src/index.ts"
+      ],
+      "affectedModules": [
+        "src"
+      ],
+      "affectedDependencies": [
+        "ws"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "ws holds a socket open so changes reach clients as they happen.",
+      "consequences": "1 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:validation",
+      "decisionId": "dec_2669e553",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Incoming data is validated with zod",
+      "summary": "Data from outside is checked by zod first, so bad input is rejected at the edge. Nothing imports it yet, so this may be an intention rather than a settled choice.",
+      "type": "Security",
+      "slot": "validation",
+      "subject": "zod",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.19,
+      "confidencePercent": 19,
+      "risk": "medium",
+      "riskReasons": [
+        "It sits in security-related code.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-21T21:44:05.241263",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-21T21:44:05.241263",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "zod",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "zod: 3.24.2",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "zod"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Data from outside is checked by zod first, so bad input is rejected at the edge.",
+      "consequences": "Nothing depends on it yet, so removing it would cost nothing.",
+      "recommendation": "Either start using it or drop it from package.json.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:type-system",
+      "decisionId": "dec_2e3f90db",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Types are checked by typescript",
+      "summary": "typescript catches mistakes like a misspelled field before the code ever runs. Nothing imports it yet, so this may be an intention rather than a settled choice.",
+      "type": "Code Quality",
+      "slot": "type-system",
+      "subject": "typescript",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.26,
+      "confidencePercent": 26,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-21T21:44:05.241263",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-21T21:44:05.241263",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "typescript",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "typescript: ~6.0.2",
+          "timestamp": "2026-08-21T21:44:05.224016",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "typescript: 5.9.3",
+          "timestamp": "2026-08-31T11:26:04.528892",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "typescript"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "typescript catches mistakes like a misspelled field before the code ever runs.",
+      "consequences": "Nothing depends on it yet, so removing it would cost nothing.",
+      "recommendation": "Either start using it or drop it from package.json.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "testing:none",
+      "decisionId": "dec_3761738",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "The project runs without automated tests",
+      "summary": "No test files and no test runner were found. Every change has to be checked by hand, and nothing catches a regression.",
+      "type": "Testing",
+      "slot": "testing",
+      "subject": "no automated tests",
+      "dimension": "code",
+      "status": "archived",
+      "statusLabel": "Archived",
+      "approvalStatus": "none",
+      "confidence": 0.18,
+      "confidencePercent": 18,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-21T21:44:05.241263",
+      "updatedAt": "2026-08-30T13:24:33.629942",
+      "detectedAt": "2026-08-21T21:44:05.241263",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "no longer present in the project",
+      "previousState": "no automated tests",
+      "evidence": [
+        {
+          "sourceType": "filesystem",
+          "sourceId": "e:\\kravinn whole frontend\\kravinn\\backend",
+          "description": "No test directory and no test runner in the manifest.",
+          "timestamp": "2026-08-21T21:44:05.226537",
+          "relevance": 0.8,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Not having tests is a choice with real consequences, even when it was never decided out loud.",
+      "consequences": "Refactoring is risky, because nothing tells you when something has broken.",
+      "recommendation": "A few tests over the riskiest paths would pay for themselves quickly.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "Confidence changed to 18% as evidence grew to 1 observations"
+        },
+        {
+          "at": "2026-08-30T13:24:33.629942",
+          "event": "No longer found in the project — archived"
+        }
+      ]
+    },
+    {
+      "key": "config:environment",
+      "decisionId": "dec_2e2ba4f8",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Settings come from the environment, not the code",
+      "summary": ".env.example lists the 3 settings this project needs. Keeping them outside the code means secrets are never committed and each environment can differ without a code change.",
+      "type": "Project Configuration",
+      "slot": "config-contract",
+      "subject": "environment variables",
+      "dimension": "configuration",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.28,
+      "confidencePercent": 28,
+      "risk": "low",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-21T21:44:05.241263",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-21T21:44:05.241263",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "environment variables",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "configuration",
+          "sourceId": ".env.example",
+          "description": "Declares 3 required settings: PORT, WS_PORT, CORS_ORIGIN.",
+          "timestamp": "2026-08-21T21:44:05.228566",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [
+        ".env.example"
+      ],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Configuration that lives in the environment can vary per deployment; configuration in the code cannot.",
+      "consequences": "A missing variable stops the app from starting, so the template has to stay accurate.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "Status moved from Possible to Supported (28% confidence, 1 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "quality:type-strictness",
+      "decisionId": "dec_114990af",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "TypeScript is set to strict",
+      "summary": "The compiler refuses values that might be null and types it cannot work out. More to write up front, far fewer surprises later.",
+      "type": "Code Quality",
+      "slot": "type-strictness",
+      "subject": "strict",
+      "dimension": "configuration",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.28,
+      "confidencePercent": 28,
+      "risk": "low",
+      "riskReasons": [
+        "It is contained, well covered, and touches nothing sensitive."
+      ],
+      "createdAt": "2026-08-21T21:44:05.241263",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-21T21:44:05.241263",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "strict",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "configuration",
+          "sourceId": "tsconfig.json",
+          "description": "\"strict\": true",
+          "timestamp": "2026-08-21T21:44:05.230080",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Strictness moves a class of bug from runtime to compile time.",
+      "consequences": "New code has to satisfy the stricter checks.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.241263",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.242281",
+          "event": "Status moved from Possible to Supported (28% confidence, 1 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "deps:version-policy",
+      "decisionId": "dec_15556c05",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Dependency versions are pinned exactly",
+      "summary": "10 of 11 dependencies name one exact version. Nothing moves unless someone changes it deliberately.",
+      "type": "Dependency",
+      "slot": "version-policy",
+      "subject": "exact versions",
+      "dimension": "configuration",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.21,
+      "confidencePercent": 21,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-21T21:44:05.242281",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-21T21:44:05.242281",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "exact versions",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "1 flexible, 10 exact.",
+          "timestamp": "2026-08-21T21:44:05.234152",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "48 flexible, 206 exact.",
+          "timestamp": "2026-08-31T11:26:04.540579",
+          "relevance": 0.8,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Exact pins trade freshness for certainty.",
+      "consequences": "Security fixes only arrive when someone bumps them.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-21T21:44:05.242281",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-21T21:44:05.242281",
+          "event": "Confidence changed to 16% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "testing:runner",
+      "decisionId": "dec_2d8ac92e",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Tests run on a hand-rolled setup",
+      "summary": "There are 2 test files, about 20% as many files as there are source files.",
+      "type": "Testing",
+      "slot": "testing",
+      "subject": "a hand-rolled setup",
+      "dimension": "code",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.59,
+      "confidencePercent": 59,
+      "risk": "low",
+      "riskReasons": [
+        "It is contained, well covered, and touches nothing sensitive."
+      ],
+      "createdAt": "2026-08-30T13:24:33.629942",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-30T13:24:33.629942",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "a hand-rolled setup",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "test",
+          "sourceId": "test/token_telemetry.test.ts",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T13:24:33.616609",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "test/token_meter_proxy.test.ts",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T18:36:29.138647",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "mocha",
+          "timestamp": "2026-08-31T11:26:04.530944",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 3,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [
+        "test/token_meter_proxy.test.ts",
+        "test/token_telemetry.test.ts"
+      ],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "A test runner choice decides how everyone writes and runs checks, so it is worth being deliberate about.",
+      "consequences": "Every existing test would need rewriting to move to a different runner.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T13:24:33.629942",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T13:24:33.629942",
+          "event": "Confidence changed to 38% as evidence grew to 1 observations"
+        },
+        {
+          "at": "2026-08-30T18:36:29.157413",
+          "event": "Status moved from Possible to Supported (50% confidence, 2 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "architecture:layout",
+      "decisionId": "dec_11dc9d4c",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Source lives under src/",
+      "summary": "The code is split across adapters, services.",
+      "type": "Architecture",
+      "slot": "architecture-layout",
+      "subject": "a flat src/ layout",
+      "dimension": "code",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.66,
+      "confidencePercent": 66,
+      "risk": "medium",
+      "riskReasons": [
+        "8 files depend on it.",
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T13:24:33.629942",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-30T13:24:33.629942",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "a flat src/ layout",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "filesystem",
+          "sourceId": "src/adapters",
+          "description": "Source folder in the project tree.",
+          "timestamp": "2026-08-30T13:24:33.617644",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "src/services",
+          "description": "Source folder in the project tree.",
+          "timestamp": "2026-08-30T13:24:33.617644",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/adapters/agent_adapters.ts",
+          "description": "src/adapters/agent_adapters.ts follows this layout.",
+          "timestamp": "2026-08-30T13:24:33.617644",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/adapters/base_adapter.ts",
+          "description": "src/adapters/base_adapter.ts follows this layout.",
+          "timestamp": "2026-08-30T13:24:33.619170",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/adapters/deepseek_adapter.ts",
+          "description": "src/adapters/deepseek_adapter.ts follows this layout.",
+          "timestamp": "2026-08-30T13:24:33.619170",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/index.ts",
+          "description": "src/index.ts follows this layout.",
+          "timestamp": "2026-08-30T13:24:33.619170",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "src/services/audit_log_service.ts",
+          "description": "src/services/audit_log_service.ts follows this layout.",
+          "timestamp": "2026-08-30T13:24:33.619170",
+          "relevance": 0.8,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 7,
+      "affectedFiles": [
+        "src/adapters/agent_adapters.ts",
+        "src/adapters/base_adapter.ts",
+        "src/adapters/deepseek_adapter.ts",
+        "src/index.ts",
+        "src/services/audit_log_service.ts",
+        "src/services/metered_usage_service.ts",
+        "src/services/token_meter_proxy.ts",
+        "src/services/token_telemetry_service.ts"
+      ],
+      "affectedModules": [
+        "src/adapters",
+        "src",
+        "src/services"
+      ],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "A separate service layer keeps business logic out of the UI, so the two can change independently.",
+      "consequences": "New files are expected to follow this layout; one that does not will be hard for the next person to find.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T13:24:33.629942",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T13:24:33.629942",
+          "event": "Status moved from Possible to Supported (66% confidence, 7 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "auth:approach",
+      "decisionId": "dec_20fafd1b",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Users are authenticated with server-side sessions",
+      "summary": "Sign-in is handled by server-side sessions across 0 files.",
+      "type": "Authentication",
+      "slot": "authentication",
+      "subject": "server-side sessions",
+      "dimension": "code",
+      "status": "archived",
+      "statusLabel": "Archived",
+      "approvalStatus": "none",
+      "confidence": 0.19,
+      "confidencePercent": 19,
+      "risk": "medium",
+      "riskReasons": [
+        "It governs how users are authenticated.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-31T11:26:04.547713",
+      "updatedAt": "2026-08-31T19:07:07.629883",
+      "detectedAt": "2026-08-31T11:26:04.547713",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "no longer present in the project",
+      "previousState": "server-side sessions",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "package.json",
+          "description": "express-session",
+          "timestamp": "2026-08-31T11:26:04.529925",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "express-session"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Authentication decides who can reach what, so how it is done constrains every protected route in the project.",
+      "consequences": "Changing the approach affects every login path, every protected endpoint and any stored session or token.",
+      "recommendation": "Authentication has no test covering it — worth adding, since a silent break here is a security problem.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-31T11:26:04.547713",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-31T11:26:04.547713",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        },
+        {
+          "at": "2026-08-31T19:07:07.629883",
+          "event": "No longer found in the project — archived"
+        }
+      ]
+    },
+    {
+      "key": "deps:package-manager",
+      "decisionId": "dec_305b294a",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\backend",
+      "title": "Packages are installed with npm",
+      "summary": "package-lock.json is committed, which locks every package to an exact version. Everyone installing gets the same tree, so a build cannot break because someone picked up a newer release.",
+      "type": "Dependency",
+      "slot": "package-manager",
+      "subject": "npm",
+      "dimension": "configuration",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.28,
+      "confidencePercent": 28,
+      "risk": "low",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-31T11:26:04.547713",
+      "updatedAt": "2026-09-01T19:49:37.565703",
+      "detectedAt": "2026-08-31T11:26:04.547713",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "npm",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "configuration",
+          "sourceId": "package-lock.json",
+          "description": "Lockfile committed to the repository.",
+          "timestamp": "2026-08-31T11:26:04.540579",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [
+        "package-lock.json"
+      ],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "A committed lockfile is what makes an install reproducible.",
+      "consequences": "Switching package manager means regenerating the lockfile and re-resolving every dependency.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-31T11:26:04.547713",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-31T11:26:04.547713",
+          "event": "Status moved from Possible to Supported (28% confidence, 1 supporting observations)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "425933286237",
+    "project_id": "kravinn-a026b",
+    "storage_bucket": "kravinn-a026b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:425933286237:android:01725ef4a89812241b96b4",
+        "android_client_info": {
+          "package_name": "app.kravinn.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCWbT7m93fwu6NdClbA2Ex-V_GDFuveRE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:425933286237:android:6bcb7dc7c51c34551b96b4",
+        "android_client_info": {
+          "package_name": "com.example.kravinn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCWbT7m93fwu6NdClbA2Ex-V_GDFuveRE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,1511 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "key": "library:cors-policy",
+      "decisionId": "dec_2463cbe0",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Cross-origin access is controlled by cors",
+      "summary": "cors decides which other sites may call this server from a browser. One file uses it: backend/src/index.ts.",
+      "type": "Security",
+      "slot": "cors-policy",
+      "subject": "cors",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.49,
+      "confidencePercent": 49,
+      "risk": "high",
+      "riskReasons": [
+        "It sits in security-related code.",
+        "No tests cover it, so a regression would go unnoticed.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.600391",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.600391",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "cors",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "cors: 2.8.6",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "backend/src/index.ts",
+          "description": "backend/src/index.ts imports cors",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [
+        "backend/src/index.ts"
+      ],
+      "affectedModules": [
+        "backend/src"
+      ],
+      "affectedDependencies": [
+        "cors"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "cors decides which other sites may call this server from a browser.",
+      "consequences": "1 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.600391",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:configuration",
+      "decisionId": "dec_275ac3d6",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Settings are loaded by dotenv",
+      "summary": "dotenv reads configuration from the environment, so nothing sensitive is written into the code. One file uses it: backend/src/index.ts.",
+      "type": "Project Configuration",
+      "slot": "configuration",
+      "subject": "dotenv",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.49,
+      "confidencePercent": 49,
+      "risk": "medium",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "dotenv",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "dotenv: 16.4.5",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "backend/src/index.ts",
+          "description": "backend/src/index.ts imports dotenv",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [
+        "backend/src/index.ts"
+      ],
+      "affectedModules": [
+        "backend/src"
+      ],
+      "affectedDependencies": [
+        "dotenv"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "dotenv reads configuration from the environment, so nothing sensitive is written into the code.",
+      "consequences": "1 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:server-framework",
+      "decisionId": "dec_11b9edd0",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Web requests are served by express",
+      "summary": "Incoming requests are received and routed by express. 3 files use it, including backend/src/index.ts and backend/src/services/token_meter_proxy.ts.",
+      "type": "Framework",
+      "slot": "server-framework",
+      "subject": "express",
+      "dimension": "code",
+      "status": "verified",
+      "statusLabel": "Verified",
+      "approvalStatus": "none",
+      "confidence": 0.77,
+      "confidencePercent": 77,
+      "risk": "low",
+      "riskReasons": [
+        "It is contained, well covered, and touches nothing sensitive."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": "2026-08-30T23:17:55.141713",
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "express",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "express: 4.21.2",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "backend/src/index.ts",
+          "description": "backend/src/index.ts imports express",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "backend/src/services/token_meter_proxy.ts",
+          "description": "backend/src/services/token_meter_proxy.ts imports express",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "backend/test/token_meter_proxy.test.ts",
+          "description": "backend/test/token_meter_proxy.test.ts imports express",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "backend/test/token_meter_proxy.test.ts",
+          "description": "backend/test/token_meter_proxy.test.ts exercises express",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 5,
+      "affectedFiles": [
+        "backend/src/index.ts",
+        "backend/src/services/token_meter_proxy.ts",
+        "backend/test/token_meter_proxy.test.ts"
+      ],
+      "affectedModules": [
+        "backend/src",
+        "backend/src/services",
+        "backend/test"
+      ],
+      "affectedDependencies": [
+        "express"
+      ],
+      "affectedTests": [
+        "backend/test/token_meter_proxy.test.ts"
+      ],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Incoming requests are received and routed by express.",
+      "consequences": "3 files would need rewriting if this were replaced.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Status moved from Possible to Verified (77% confidence, 5 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:realtime",
+      "decisionId": "dec_2d5ccf7b",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Live updates stream through ws + web_socket_channel",
+      "summary": "ws holds a socket open so changes reach clients as they happen. One file uses it: backend/src/index.ts.",
+      "type": "Architecture",
+      "slot": "realtime",
+      "subject": "ws + web_socket_channel",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.49,
+      "confidencePercent": 49,
+      "risk": "medium",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "ws + web_socket_channel",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "ws: 8.21.1, web_socket_channel: ^3.0.1",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "backend/src/index.ts",
+          "description": "backend/src/index.ts imports ws",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [
+        "backend/src/index.ts"
+      ],
+      "affectedModules": [
+        "backend/src"
+      ],
+      "affectedDependencies": [
+        "ws",
+        "web_socket_channel"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "ws holds a socket open so changes reach clients as they happen.",
+      "consequences": "1 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:validation",
+      "decisionId": "dec_5b2a37d",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Incoming data is validated with zod",
+      "summary": "Data from outside is checked by zod first, so bad input is rejected at the edge. Nothing imports it yet, so this may be an intention rather than a settled choice.",
+      "type": "Security",
+      "slot": "validation",
+      "subject": "zod",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.19,
+      "confidencePercent": 19,
+      "risk": "medium",
+      "riskReasons": [
+        "It sits in security-related code.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "zod",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "zod: 3.24.2",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "zod"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Data from outside is checked by zod first, so bad input is rejected at the edge.",
+      "consequences": "Nothing depends on it yet, so removing it would cost nothing.",
+      "recommendation": "Either start using it or drop it from pubspec.yaml.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:type-system",
+      "decisionId": "dec_2bdb5e09",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Types are checked by typescript",
+      "summary": "typescript catches mistakes like a misspelled field before the code ever runs. Nothing imports it yet, so this may be an intention rather than a settled choice.",
+      "type": "Code Quality",
+      "slot": "type-system",
+      "subject": "typescript",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.19,
+      "confidencePercent": 19,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "typescript",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "typescript: 6.0.3",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "typescript"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "typescript catches mistakes like a misspelled field before the code ever runs.",
+      "consequences": "Nothing depends on it yet, so removing it would cost nothing.",
+      "recommendation": "Either start using it or drop it from pubspec.yaml.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:typography",
+      "decisionId": "dec_2153fdaf",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Text uses fonts from google_fonts",
+      "summary": "Fonts load through google_fonts rather than being bundled and wired up by hand. 8 files use it, including desktop_app/lib/screens/desktop_home_screen.dart and desktop_app/lib/theme/app_theme.dart.",
+      "type": "UI Architecture",
+      "slot": "typography",
+      "subject": "google_fonts",
+      "dimension": "code",
+      "status": "verified",
+      "statusLabel": "Verified",
+      "approvalStatus": "none",
+      "confidence": 0.7,
+      "confidencePercent": 70,
+      "risk": "medium",
+      "riskReasons": [
+        "8 files depend on it.",
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": "2026-08-30T23:17:55.141713",
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "google_fonts",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "google_fonts: ^6.1.0",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "desktop_app/lib/screens/desktop_home_screen.dart",
+          "description": "desktop_app/lib/screens/desktop_home_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "desktop_app/lib/theme/app_theme.dart",
+          "description": "desktop_app/lib/theme/app_theme.dart imports google_fonts",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/screens/home_screen.dart",
+          "description": "mobile/lib/screens/home_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/screens/notification_screen.dart",
+          "description": "mobile/lib/screens/notification_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/screens/projects_screen.dart",
+          "description": "mobile/lib/screens/projects_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/screens/settings_screen.dart",
+          "description": "mobile/lib/screens/settings_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 7,
+      "affectedFiles": [
+        "desktop_app/lib/screens/desktop_home_screen.dart",
+        "desktop_app/lib/theme/app_theme.dart",
+        "mobile/lib/screens/home_screen.dart",
+        "mobile/lib/screens/notification_screen.dart",
+        "mobile/lib/screens/projects_screen.dart",
+        "mobile/lib/screens/settings_screen.dart",
+        "mobile/lib/theme/app_theme.dart",
+        "mobile/lib/widgets/glass_modal.dart"
+      ],
+      "affectedModules": [
+        "desktop_app/lib/screens",
+        "desktop_app/lib/theme",
+        "mobile/lib/screens",
+        "mobile/lib/theme",
+        "mobile/lib/widgets"
+      ],
+      "affectedDependencies": [
+        "google_fonts"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Fonts load through google_fonts rather than being bundled and wired up by hand.",
+      "consequences": "8 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Status moved from Possible to Verified (70% confidence, 7 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:iconography",
+      "decisionId": "dec_9a745de",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Icons come from lucide_icons",
+      "summary": "Every icon is drawn from the lucide_icons set, so they all match. 6 files use it, including desktop_app/lib/screens/desktop_home_screen.dart and mobile/lib/screens/projects_screen.dart.",
+      "type": "UI Architecture",
+      "slot": "iconography",
+      "subject": "lucide_icons",
+      "dimension": "code",
+      "status": "verified",
+      "statusLabel": "Verified",
+      "approvalStatus": "none",
+      "confidence": 0.7,
+      "confidencePercent": 70,
+      "risk": "low",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": "2026-08-30T23:17:55.141713",
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "lucide_icons",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "lucide_icons: ^0.257.0",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "desktop_app/lib/screens/desktop_home_screen.dart",
+          "description": "desktop_app/lib/screens/desktop_home_screen.dart imports lucide_icons",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/screens/projects_screen.dart",
+          "description": "mobile/lib/screens/projects_screen.dart imports lucide_icons",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/screens/settings_screen.dart",
+          "description": "mobile/lib/screens/settings_screen.dart imports lucide_icons",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/widgets/glass_modal.dart",
+          "description": "mobile/lib/widgets/glass_modal.dart imports lucide_icons",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/widgets/glass_navbar.dart",
+          "description": "mobile/lib/widgets/glass_navbar.dart imports lucide_icons",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/widgets/token_telemetry_widget.dart",
+          "description": "mobile/lib/widgets/token_telemetry_widget.dart imports lucide_icons",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 7,
+      "affectedFiles": [
+        "desktop_app/lib/screens/desktop_home_screen.dart",
+        "mobile/lib/screens/projects_screen.dart",
+        "mobile/lib/screens/settings_screen.dart",
+        "mobile/lib/widgets/glass_modal.dart",
+        "mobile/lib/widgets/glass_navbar.dart",
+        "mobile/lib/widgets/token_telemetry_widget.dart"
+      ],
+      "affectedModules": [
+        "desktop_app/lib/screens",
+        "mobile/lib/screens",
+        "mobile/lib/widgets"
+      ],
+      "affectedDependencies": [
+        "lucide_icons"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Every icon is drawn from the lucide_icons set, so they all match.",
+      "consequences": "6 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Status moved from Possible to Verified (70% confidence, 7 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:ui-framework",
+      "decisionId": "dec_3c6524f5",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Screens are built with react + vue",
+      "summary": "Everything the user sees is built out of react components. 8 files use it, including desktop_website/src/App.tsx and desktop_website/src/main.tsx.",
+      "type": "Framework",
+      "slot": "ui-framework",
+      "subject": "react + vue",
+      "dimension": "code",
+      "status": "verified",
+      "statusLabel": "Verified",
+      "approvalStatus": "none",
+      "confidence": 0.7,
+      "confidencePercent": 70,
+      "risk": "medium",
+      "riskReasons": [
+        "8 files depend on it.",
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": "2026-08-30T23:17:55.141713",
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "react + vue",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "react: 19.2.8, vue: 3.5.40",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "desktop_website/src/App.tsx",
+          "description": "desktop_website/src/App.tsx imports react",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "desktop_website/src/main.tsx",
+          "description": "desktop_website/src/main.tsx imports react",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "desktop_website/vite.config.ts",
+          "description": "desktop_website/vite.config.ts imports react",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "frontend/src/App.tsx",
+          "description": "frontend/src/App.tsx imports react",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "frontend/src/components/FallingDots.tsx",
+          "description": "frontend/src/components/FallingDots.tsx imports react",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "frontend/src/components/HomeSection.tsx",
+          "description": "frontend/src/components/HomeSection.tsx imports react",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 7,
+      "affectedFiles": [
+        "desktop_website/src/App.tsx",
+        "desktop_website/src/main.tsx",
+        "desktop_website/vite.config.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/components/FallingDots.tsx",
+        "frontend/src/components/HomeSection.tsx",
+        "frontend/src/components/KLogoMark.tsx",
+        "frontend/src/components/Navbar.tsx"
+      ],
+      "affectedModules": [
+        "desktop_website/src",
+        "desktop_website",
+        "frontend/src",
+        "frontend/src/components"
+      ],
+      "affectedDependencies": [
+        "react",
+        "vue"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Everything the user sees is built out of react components.",
+      "consequences": "8 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Status moved from Possible to Verified (70% confidence, 7 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:build-tool",
+      "decisionId": "dec_3d227607",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "The app is bundled by vite",
+      "summary": "vite turns the source into what actually ships, and rebuilds it while you work. 2 files use it, including desktop_website/vite.config.ts and frontend/vite.config.ts.",
+      "type": "Infrastructure",
+      "slot": "build-tool",
+      "subject": "vite",
+      "dimension": "code",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.58,
+      "confidencePercent": 58,
+      "risk": "medium",
+      "riskReasons": [
+        "It affects infrastructure.",
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "vite",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "vite: 8.1.5",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "desktop_website/vite.config.ts",
+          "description": "desktop_website/vite.config.ts imports vite",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "frontend/vite.config.ts",
+          "description": "frontend/vite.config.ts imports vite",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 3,
+      "affectedFiles": [
+        "desktop_website/vite.config.ts",
+        "frontend/vite.config.ts"
+      ],
+      "affectedModules": [
+        "desktop_website",
+        "frontend"
+      ],
+      "affectedDependencies": [
+        "vite"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "vite turns the source into what actually ships, and rebuilds it while you work.",
+      "consequences": "2 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Status moved from Possible to Supported (58% confidence, 3 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:vector-graphics",
+      "decisionId": "dec_3316310c",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Vector images are drawn with flutter_svg",
+      "summary": "Illustrations render through flutter_svg, so they stay sharp at any size. Nothing imports it yet, so this may be an intention rather than a settled choice.",
+      "type": "UI Architecture",
+      "slot": "vector-graphics",
+      "subject": "flutter_svg",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.19,
+      "confidencePercent": 19,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "flutter_svg",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "flutter_svg: ^2.0.9",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "flutter_svg"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Illustrations render through flutter_svg, so they stay sharp at any size.",
+      "consequences": "Nothing depends on it yet, so removing it would cost nothing.",
+      "recommendation": "Either start using it or drop it from pubspec.yaml.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:http-client",
+      "decisionId": "dec_35ac389f",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Server requests go through http",
+      "summary": "Anything talking to a server does it through http, so headers, timeouts and errors behave the same everywhere. 4 files use it, including backend/src/index.ts and backend/test/token_meter_proxy.test.ts.",
+      "type": "Library",
+      "slot": "http-client",
+      "subject": "http",
+      "dimension": "code",
+      "status": "verified",
+      "statusLabel": "Verified",
+      "approvalStatus": "none",
+      "confidence": 0.79,
+      "confidencePercent": 79,
+      "risk": "low",
+      "riskReasons": [
+        "It is contained, well covered, and touches nothing sensitive."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": "2026-08-30T23:17:55.141713",
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "http",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "http: ^1.2.0",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "backend/src/index.ts",
+          "description": "backend/src/index.ts imports http",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "backend/test/token_meter_proxy.test.ts",
+          "description": "backend/test/token_meter_proxy.test.ts imports http",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/screens/projects_screen.dart",
+          "description": "mobile/lib/screens/projects_screen.dart imports http",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/widgets/token_telemetry_widget.dart",
+          "description": "mobile/lib/widgets/token_telemetry_widget.dart imports http",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "backend/test/token_meter_proxy.test.ts",
+          "description": "backend/test/token_meter_proxy.test.ts exercises http",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 6,
+      "affectedFiles": [
+        "backend/src/index.ts",
+        "backend/test/token_meter_proxy.test.ts",
+        "mobile/lib/screens/projects_screen.dart",
+        "mobile/lib/widgets/token_telemetry_widget.dart"
+      ],
+      "affectedModules": [
+        "backend/src",
+        "backend/test",
+        "mobile/lib/screens",
+        "mobile/lib/widgets"
+      ],
+      "affectedDependencies": [
+        "http"
+      ],
+      "affectedTests": [
+        "backend/test/token_meter_proxy.test.ts"
+      ],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Anything talking to a server does it through http, so headers, timeouts and errors behave the same everywhere.",
+      "consequences": "4 files would need rewriting if this were replaced.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Status moved from Possible to Verified (79% confidence, 6 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:device-storage",
+      "decisionId": "dec_2ee128f6",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Files are written to the device using path_provider",
+      "summary": "path_provider finds the correct place to write on each platform, so file paths are not hard-coded. One file uses it: mobile/lib/screens/projects_screen.dart.",
+      "type": "Storage",
+      "slot": "device-storage",
+      "subject": "path_provider",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.49,
+      "confidencePercent": 49,
+      "risk": "medium",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "path_provider",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "path_provider: ^2.1.3",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "mobile/lib/screens/projects_screen.dart",
+          "description": "mobile/lib/screens/projects_screen.dart imports path_provider",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [
+        "mobile/lib/screens/projects_screen.dart"
+      ],
+      "affectedModules": [
+        "mobile/lib/screens"
+      ],
+      "affectedDependencies": [
+        "path_provider"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "path_provider finds the correct place to write on each platform, so file paths are not hard-coded.",
+      "consequences": "1 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        }
+      ]
+    },
+    {
+      "key": "auth:approach",
+      "decisionId": "dec_5c61f3e",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Users are authenticated with server-side sessions",
+      "summary": "Sign-in is handled by server-side sessions across 0 files.",
+      "type": "Authentication",
+      "slot": "authentication",
+      "subject": "server-side sessions",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.19,
+      "confidencePercent": 19,
+      "risk": "medium",
+      "riskReasons": [
+        "It governs how users are authenticated.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "server-side sessions",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "express-session",
+          "timestamp": "2026-08-30T19:30:53.588575",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "express-session"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Authentication decides who can reach what, so how it is done constrains every protected route in the project.",
+      "consequences": "Changing the approach affects every login path, every protected endpoint and any stored session or token.",
+      "recommendation": "Authentication has no test covering it — worth adding, since a silent break here is a security problem.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "testing:runner",
+      "decisionId": "dec_283eadda",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Tests run on Mocha + Vitest + Jest",
+      "summary": "There are 11 test files, about 15% as many files as there are source files.",
+      "type": "Testing",
+      "slot": "testing",
+      "subject": "Mocha + Vitest + Jest",
+      "dimension": "code",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.71,
+      "confidencePercent": 71,
+      "risk": "low",
+      "riskReasons": [
+        "It is contained, well covered, and touches nothing sensitive."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "Mocha + Vitest + Jest",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "mocha, vitest, jest",
+          "timestamp": "2026-08-30T19:30:53.594247",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "backend/test/token_meter_proxy.test.ts",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T19:30:53.594247",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "backend/test/token_telemetry.test.ts",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T19:30:53.594247",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "desktop_app/test/leak_test.dart",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T19:30:53.594247",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "desktop_app/test/pairing_test.dart",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T19:30:53.594247",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "desktop_app/test/project_key_test.dart",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T19:30:53.594247",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "test",
+          "sourceId": "desktop_app/test/project_registry_test.dart",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T19:30:53.594247",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 7,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "mocha",
+        "vitest",
+        "jest"
+      ],
+      "affectedTests": [
+        "backend/test/token_meter_proxy.test.ts",
+        "backend/test/token_telemetry.test.ts",
+        "desktop_app/test/leak_test.dart",
+        "desktop_app/test/pairing_test.dart",
+        "desktop_app/test/project_key_test.dart",
+        "desktop_app/test/project_registry_test.dart",
+        "desktop_app/test/redaction_test.dart",
+        "desktop_app/test/security_test.dart",
+        "desktop_app/test/user_instruction_test.dart",
+        "desktop_app/test/widget_test.dart",
+        "mobile/test/widget_test.dart"
+      ],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "A test runner choice decides how everyone writes and runs checks, so it is worth being deliberate about.",
+      "consequences": "Every existing test would need rewriting to move to a different runner.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Status moved from Possible to Supported (71% confidence, 7 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "deps:version-policy",
+      "decisionId": "dec_ea215f3",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Dependency versions are pinned exactly",
+      "summary": "539 of 609 dependencies name one exact version. Nothing moves unless someone changes it deliberately.",
+      "type": "Dependency",
+      "slot": "version-policy",
+      "subject": "exact versions",
+      "dimension": "configuration",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.16,
+      "confidencePercent": 16,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "exact versions",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "70 flexible, 539 exact.",
+          "timestamp": "2026-08-30T19:30:53.597842",
+          "relevance": 0.8,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Exact pins trade freshness for certainty.",
+      "consequences": "Security fixes only arrive when someone bumps them.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Confidence changed to 16% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "vcs:ignore-policy",
+      "decisionId": "dec_23d78c23",
+      "projectId": "E:\\kravinn whole frontend\\kravinn",
+      "title": "Build output is deliberately kept out of git",
+      "summary": "37 patterns are ignored, including node_modules/, **/node_modules/, npm-debug.log*. Only files someone actually wrote go into the repository.",
+      "type": "Project Configuration",
+      "slot": "ignore-policy",
+      "subject": "37 ignore rules",
+      "dimension": "configuration",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.33,
+      "confidencePercent": 33,
+      "risk": "low",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T19:30:53.604400",
+      "updatedAt": "2026-08-30T23:17:55.141713",
+      "detectedAt": "2026-08-30T19:30:53.604400",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "37 ignore rules",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "configuration",
+          "sourceId": ".gitignore",
+          "description": "node_modules/",
+          "timestamp": "2026-08-30T19:30:53.599879",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "configuration",
+          "sourceId": ".gitignore",
+          "description": "**/node_modules/",
+          "timestamp": "2026-08-30T19:30:53.599879",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "configuration",
+          "sourceId": ".gitignore",
+          "description": "npm-debug.log*",
+          "timestamp": "2026-08-30T19:30:53.599879",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "configuration",
+          "sourceId": ".gitignore",
+          "description": "yarn-debug.log*",
+          "timestamp": "2026-08-30T19:30:53.599879",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "configuration",
+          "sourceId": ".gitignore",
+          "description": "yarn-error.log*",
+          "timestamp": "2026-08-30T19:30:53.599879",
+          "relevance": 0.6,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 5,
+      "affectedFiles": [
+        ".gitignore"
+      ],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Committing generated output causes conflicts and hides what really changed.",
+      "consequences": "Anything the build produces has to be regenerated rather than pulled.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T19:30:53.604400",
+          "event": "Status moved from Possible to Supported (33% confidence, 5 supporting observations)"
+        }
+      ]
+    }
+  ]
+}

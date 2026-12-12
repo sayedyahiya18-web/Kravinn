@@ -1,0 +1,13 @@
+{
+  "deployed": true,
+  "deploymentId": "dep_a88dab8",
+  "agentName": "Senior Developer Review Agent",
+  "agentRole": "Senior Developer",
+  "engine": "Kravinn Static Review Engine",
+  "task": "full_project_review",
+  "taskLabel": "Full project review",
+  "deployedAt": "2026-08-30T23:16:48.613478",
+  "firstDeployedAt": "2026-08-30T23:16:48.613478",
+  "requestedFrom": "paired mobile device",
+  "deploymentCount": 1
+}

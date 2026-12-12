@@ -1,0 +1,33 @@
+{
+    "version":  "1.0.0",
+    "windows":  {
+                    "available":  true,
+                    "file":  "downloads/kravinn-setup-1.0.0.exe",
+                    "sizeBytes":  11898846,
+                    "sizeLabel":  "11.3 MB",
+                    "sha256":  "32bd9216abf9986ced4b35257db3ddf0ee34a86336a0e4b56f67d3d203c98c00",
+                    "builtOn":  "2026-09-29"
+                },
+    "windowsZip":  {
+                       "available":  true,
+                       "file":  "downloads/kravinn-desktop-1.0.0-windows-x64.zip",
+                       "sizeBytes":  13561770,
+                       "sizeLabel":  "12.9 MB",
+                       "sha256":  "d7624ba0e9270ed95e5706aaa9e249db917e1d9fed2555618108b6fed31b12c7"
+                   },
+    "macos":  {
+                  "available":  false
+              },
+    "linux":  {
+                  "available":  false
+              },
+    "android":  {
+                    "available":  true,
+                    "file":  "downloads/kravinn-1.0.0.apk",
+                    "sizeBytes":  74519808,
+                    "sizeLabel":  "71.1 MB",
+                    "sha256":  "fc0d002e20ca92caa5b43ee6a2607e0de044c1078871077b47c35c7b819b2b56",
+                    "builtOn":  "2026-09-29",
+                    "minSdk":  "Android 6.0 and later"
+                }
+}

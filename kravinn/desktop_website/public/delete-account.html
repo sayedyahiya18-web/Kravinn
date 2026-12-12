@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your Kravinn account</title>
+<meta name="description" content="How to delete a Kravinn account, what is removed, and what stays on your own machines.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #08090b;
+    --panel: #0e1013;
+    --ink: #e8eaed;
+    --ink-soft: #9aa0a6;
+    --line: #1f2226;
+    --code: #12151a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+  h2 {
+    font-size: 1.15rem; letter-spacing: -0.01em; margin: 2.75rem 0 0.75rem;
+    padding-top: 1.5rem; border-top: 1px solid var(--line);
+  }
+  p, li { color: var(--ink); }
+  p { margin: 0 0 1rem; }
+  ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { font-weight: 600; }
+  code {
+    background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+    padding: 0.1em 0.35em; font-size: 0.87em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .scroll { overflow-x: auto; margin: 0 0 1.25rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+  .home { display: inline-block; margin-bottom: 2.5rem; color: var(--ink-soft); font-size: 0.85rem; }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/">&larr; Kravinn</a>
+<h1>Delete your Kravinn account</h1>
+<p>Two ways, and both remove the same thing. You do not need the app installed to use the second one.</p>
+
+<h2>From inside the app</h2>
+<ol>
+  <li>Open Kravinn on your phone and sign in.</li>
+  <li>Go to <strong>Settings</strong>.</li>
+  <li>Scroll to <strong>Delete account</strong> and tap <strong>Delete</strong>.</li>
+  <li>Confirm. The account is gone immediately and you are signed out.</li>
+</ol>
+
+<h2>By email</h2>
+<p>Write to <strong>kravinn.app@gmail.com</strong> from the address the account uses, with the subject <em>Delete my account</em>. We reply within 30 days, and in practice much sooner. We may ask you to confirm from that address before acting, because a deletion request from someone else's inbox is how an account gets taken away from its owner.</p>
+
+<h2>What is deleted</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Data</th><th>What happens</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td>Your account and email address, held by Firebase Authentication</td><td>Deleted. We keep no copy.</td><td>Immediately</td></tr>
+    <tr><td>Sign-in timestamps held by Firebase</td><td>Deleted with the account</td><td>Immediately</td></tr>
+    <tr><td>The pairing between this phone and your computer</td><td>The phone forgets it — the session token and the pinned certificate are erased, not hidden</td><td>Immediately</td></tr>
+    <tr><td>The project list you added on the phone</td><td>Erased from the phone</td><td>Immediately</td></tr>
+  </tbody>
+</table></div>
+<p>There is no retention period and no grace window, because there is nothing held back to restore. Deleting an account is not reversible.</p>
+
+<h2>What is not deleted, because we never had it</h2>
+<p>Your code, your file names, your commit history and your agent token figures were never sent to us. Kravinn has no servers holding any of it — the phone reads it directly from your own computer over your own network. Deleting your account cannot remove data we do not hold.</p>
+<p>What Kravinn worked out about a project lives on your own machine, in <code>%APPDATA%\.kravinn\projects\</code>. Delete that folder and it is gone. Kravinn writes nothing into your project itself, so there is nothing to clean out of your code.</p>
+
+<h2>Deleting the apps</h2>
+<p>Uninstalling the phone app removes everything it stored, including the keystore entry holding the session token. Uninstalling the desktop app leaves <code>%APPDATA%\.kravinn</code> in place on purpose, so a reinstall does not lose your certificate and approved devices — delete that folder by hand if you want it gone.</p>
+
+  <footer>
+    <p>Questions about this page, or about anything else in the
+    <a href="/privacy">privacy notice</a>, go to kravinn.app@gmail.com.</p>
+  </footer>
+</main>
+</body>
+</html>

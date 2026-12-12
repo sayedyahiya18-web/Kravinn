@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KTokens.background. The launch screen is this colour alone, so the
+         handover to the first Flutter frame is invisible. -->
+    <color name="kravinn_background">#0B0B0D</color>
+</resources>

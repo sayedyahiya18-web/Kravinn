@@ -1,0 +1,1094 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "key": "library:typography",
+      "decisionId": "dec_3f918ce3",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Text uses fonts from google_fonts",
+      "summary": "Fonts load through google_fonts rather than being bundled and wired up by hand. 8 files use it, including lib/screens/home_screen.dart and lib/screens/notification_screen.dart.",
+      "type": "UI Architecture",
+      "slot": "typography",
+      "subject": "google_fonts",
+      "dimension": "code",
+      "status": "verified",
+      "statusLabel": "Verified",
+      "approvalStatus": "none",
+      "confidence": 0.7,
+      "confidencePercent": 70,
+      "risk": "medium",
+      "riskReasons": [
+        "8 files depend on it.",
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T23:03:53.585918",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.585918",
+      "lastVerifiedAt": "2026-08-30T23:06:06.953296",
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "google_fonts",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "google_fonts: ^6.1.0",
+          "timestamp": "2026-08-30T23:03:53.570704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/home_screen.dart",
+          "description": "lib/screens/home_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T23:03:53.570704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/notification_screen.dart",
+          "description": "lib/screens/notification_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T23:03:53.570704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/projects_screen.dart",
+          "description": "lib/screens/projects_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T23:03:53.570704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/settings_screen.dart",
+          "description": "lib/screens/settings_screen.dart imports google_fonts",
+          "timestamp": "2026-08-30T23:03:53.570704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/theme/app_theme.dart",
+          "description": "lib/theme/app_theme.dart imports google_fonts",
+          "timestamp": "2026-08-30T23:03:53.570704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/widgets/glass_modal.dart",
+          "description": "lib/widgets/glass_modal.dart imports google_fonts",
+          "timestamp": "2026-08-30T23:03:53.570704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 7,
+      "affectedFiles": [
+        "lib/screens/home_screen.dart",
+        "lib/screens/notification_screen.dart",
+        "lib/screens/projects_screen.dart",
+        "lib/screens/settings_screen.dart",
+        "lib/theme/app_theme.dart",
+        "lib/widgets/glass_modal.dart",
+        "lib/widgets/glass_navbar.dart",
+        "lib/widgets/neural_globe_widget.dart"
+      ],
+      "affectedModules": [
+        "lib/screens",
+        "lib/theme",
+        "lib/widgets"
+      ],
+      "affectedDependencies": [
+        "google_fonts"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Fonts load through google_fonts rather than being bundled and wired up by hand.",
+      "consequences": "8 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.585918",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Status moved from Possible to Verified (70% confidence, 7 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:iconography",
+      "decisionId": "dec_26cd8b26",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Icons come from lucide_icons",
+      "summary": "Every icon is drawn from the lucide_icons set, so they all match. 5 files use it, including lib/screens/projects_screen.dart and lib/screens/settings_screen.dart.",
+      "type": "UI Architecture",
+      "slot": "iconography",
+      "subject": "lucide_icons",
+      "dimension": "code",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.68,
+      "confidencePercent": 68,
+      "risk": "low",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "lucide_icons",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "lucide_icons: ^0.257.0",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/projects_screen.dart",
+          "description": "lib/screens/projects_screen.dart imports lucide_icons",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/settings_screen.dart",
+          "description": "lib/screens/settings_screen.dart imports lucide_icons",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/widgets/glass_modal.dart",
+          "description": "lib/widgets/glass_modal.dart imports lucide_icons",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/widgets/glass_navbar.dart",
+          "description": "lib/widgets/glass_navbar.dart imports lucide_icons",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/widgets/token_telemetry_widget.dart",
+          "description": "lib/widgets/token_telemetry_widget.dart imports lucide_icons",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 6,
+      "affectedFiles": [
+        "lib/screens/projects_screen.dart",
+        "lib/screens/settings_screen.dart",
+        "lib/widgets/glass_modal.dart",
+        "lib/widgets/glass_navbar.dart",
+        "lib/widgets/token_telemetry_widget.dart"
+      ],
+      "affectedModules": [
+        "lib/screens",
+        "lib/widgets"
+      ],
+      "affectedDependencies": [
+        "lucide_icons"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Every icon is drawn from the lucide_icons set, so they all match.",
+      "consequences": "5 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Status moved from Possible to Supported (68% confidence, 6 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:vector-graphics",
+      "decisionId": "dec_1951fa67",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Vector images are drawn with flutter_svg",
+      "summary": "Illustrations render through flutter_svg, so they stay sharp at any size. Nothing imports it yet, so this may be an intention rather than a settled choice.",
+      "type": "UI Architecture",
+      "slot": "vector-graphics",
+      "subject": "flutter_svg",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.19,
+      "confidencePercent": 19,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "flutter_svg",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "flutter_svg: ^2.0.9",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "flutter_svg"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Illustrations render through flutter_svg, so they stay sharp at any size.",
+      "consequences": "Nothing depends on it yet, so removing it would cost nothing.",
+      "recommendation": "Either start using it or drop it from pubspec.yaml.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:http-client",
+      "decisionId": "dec_1a379bc3",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Server requests go through http",
+      "summary": "Anything talking to a server does it through http, so headers, timeouts and errors behave the same everywhere. 2 files use it, including lib/screens/projects_screen.dart and lib/widgets/token_telemetry_widget.dart.",
+      "type": "Library",
+      "slot": "http-client",
+      "subject": "http",
+      "dimension": "code",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.58,
+      "confidencePercent": 58,
+      "risk": "low",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "http",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "http: ^1.2.0",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/projects_screen.dart",
+          "description": "lib/screens/projects_screen.dart imports http",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/widgets/token_telemetry_widget.dart",
+          "description": "lib/widgets/token_telemetry_widget.dart imports http",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 3,
+      "affectedFiles": [
+        "lib/screens/projects_screen.dart",
+        "lib/widgets/token_telemetry_widget.dart"
+      ],
+      "affectedModules": [
+        "lib/screens",
+        "lib/widgets"
+      ],
+      "affectedDependencies": [
+        "http"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Anything talking to a server does it through http, so headers, timeouts and errors behave the same everywhere.",
+      "consequences": "2 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Status moved from Possible to Supported (58% confidence, 3 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "library:device-storage",
+      "decisionId": "dec_19fdbeda",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Files are written to the device using path_provider",
+      "summary": "path_provider finds the correct place to write on each platform, so file paths are not hard-coded. One file uses it: lib/screens/projects_screen.dart.",
+      "type": "Storage",
+      "slot": "device-storage",
+      "subject": "path_provider",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.49,
+      "confidencePercent": 49,
+      "risk": "medium",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed.",
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "path_provider",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "path_provider: ^2.1.3",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/projects_screen.dart",
+          "description": "lib/screens/projects_screen.dart imports path_provider",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 2,
+      "affectedFiles": [
+        "lib/screens/projects_screen.dart"
+      ],
+      "affectedModules": [
+        "lib/screens"
+      ],
+      "affectedDependencies": [
+        "path_provider"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "path_provider finds the correct place to write on each platform, so file paths are not hard-coded.",
+      "consequences": "1 files would need rewriting if this were replaced.",
+      "recommendation": "Consider a test that covers this, so a change here cannot break things silently.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Confidence changed to 49% as evidence grew to 2 observations"
+        }
+      ]
+    },
+    {
+      "key": "library:realtime",
+      "decisionId": "dec_3d1a7f54",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Live updates stream through web_socket_channel",
+      "summary": "Instead of polling, web_socket_channel holds a connection open so changes arrive as they happen. Nothing imports it yet, so this may be an intention rather than a settled choice.",
+      "type": "Architecture",
+      "slot": "realtime",
+      "subject": "web_socket_channel",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.19,
+      "confidencePercent": 19,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "web_socket_channel",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "web_socket_channel: ^3.0.1",
+          "timestamp": "2026-08-30T23:03:53.571704",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [
+        "web_socket_channel"
+      ],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Instead of polling, web_socket_channel holds a connection open so changes arrive as they happen.",
+      "consequences": "Nothing depends on it yet, so removing it would cost nothing.",
+      "recommendation": "Either start using it or drop it from pubspec.yaml.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Confidence changed to 19% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "testing:runner",
+      "decisionId": "dec_f717d25",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Tests run on a hand-rolled setup",
+      "summary": "There is 1 test file, about 6% as many files as there are source files.",
+      "type": "Testing",
+      "slot": "testing",
+      "subject": "a hand-rolled setup",
+      "dimension": "code",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.38,
+      "confidencePercent": 38,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "a hand-rolled setup",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "test",
+          "sourceId": "test/widget_test.dart",
+          "description": "Test file.",
+          "timestamp": "2026-08-30T23:03:53.573256",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [
+        "test/widget_test.dart"
+      ],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "A test runner choice decides how everyone writes and runs checks, so it is worth being deliberate about.",
+      "consequences": "Every existing test would need rewriting to move to a different runner.",
+      "recommendation": "Coverage looks thin relative to the size of the codebase.",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Confidence changed to 38% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "architecture:layout",
+      "decisionId": "dec_b4ccd0d",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Code is organised by what each file does",
+      "summary": "Files are filed by kind — screens, widgets, services, models — so all of one kind sits together.",
+      "type": "Architecture",
+      "slot": "architecture-layout",
+      "subject": "grouped by type",
+      "dimension": "code",
+      "status": "verified",
+      "statusLabel": "Verified",
+      "approvalStatus": "none",
+      "confidence": 0.72,
+      "confidencePercent": 72,
+      "risk": "medium",
+      "riskReasons": [
+        "15 files depend on it.",
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": "2026-08-30T23:06:06.953296",
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "grouped by type",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "filesystem",
+          "sourceId": "lib/models",
+          "description": "Source folder in the project tree.",
+          "timestamp": "2026-08-30T23:03:53.574761",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "lib/screens",
+          "description": "Source folder in the project tree.",
+          "timestamp": "2026-08-30T23:03:53.574761",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "lib/services",
+          "description": "Source folder in the project tree.",
+          "timestamp": "2026-08-30T23:03:53.574761",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "lib/theme",
+          "description": "Source folder in the project tree.",
+          "timestamp": "2026-08-30T23:03:53.574761",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "lib/utils",
+          "description": "Source folder in the project tree.",
+          "timestamp": "2026-08-30T23:03:53.574761",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "lib/widgets",
+          "description": "Source folder in the project tree.",
+          "timestamp": "2026-08-30T23:03:53.574761",
+          "relevance": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/main.dart",
+          "description": "lib/main.dart follows this layout.",
+          "timestamp": "2026-08-30T23:03:53.576281",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/models/project_model.dart",
+          "description": "lib/models/project_model.dart follows this layout.",
+          "timestamp": "2026-08-30T23:03:53.576281",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/home_screen.dart",
+          "description": "lib/screens/home_screen.dart follows this layout.",
+          "timestamp": "2026-08-30T23:03:53.576281",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/notification_screen.dart",
+          "description": "lib/screens/notification_screen.dart follows this layout.",
+          "timestamp": "2026-08-30T23:03:53.576281",
+          "relevance": 0.8,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "implementation",
+          "sourceId": "lib/screens/projects_screen.dart",
+          "description": "lib/screens/projects_screen.dart follows this layout.",
+          "timestamp": "2026-08-30T23:03:53.576281",
+          "relevance": 0.8,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 11,
+      "affectedFiles": [
+        "lib/main.dart",
+        "lib/models/project_model.dart",
+        "lib/screens/home_screen.dart",
+        "lib/screens/notification_screen.dart",
+        "lib/screens/projects_screen.dart",
+        "lib/screens/settings_screen.dart",
+        "lib/services/approval_websocket_service.dart",
+        "lib/theme/app_theme.dart",
+        "lib/utils/sound_effects.dart",
+        "lib/widgets/falling_dots_background.dart",
+        "lib/widgets/glass_modal.dart",
+        "lib/widgets/glass_navbar.dart",
+        "lib/widgets/k_logo_mark.dart",
+        "lib/widgets/neural_globe_widget.dart",
+        "lib/widgets/token_telemetry_widget.dart"
+      ],
+      "affectedModules": [
+        "lib",
+        "lib/models",
+        "lib/screens",
+        "lib/services",
+        "lib/theme",
+        "lib/utils",
+        "lib/widgets"
+      ],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "A separate service layer keeps business logic out of the UI, so the two can change independently.",
+      "consequences": "New files are expected to follow this layout; one that does not will be hard for the next person to find.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Status moved from Possible to Verified (72% confidence, 11 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "quality:lint",
+      "decisionId": "dec_3ddba6ab",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Code style is held to flutter_lints",
+      "summary": "The analyser checks every file against package:flutter_lints/flutter.yaml and complains about anything that breaks those rules before the code runs.",
+      "type": "Code Quality",
+      "slot": "code-standards",
+      "subject": "flutter_lints",
+      "dimension": "configuration",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.28,
+      "confidencePercent": 28,
+      "risk": "low",
+      "riskReasons": [
+        "It is contained, well covered, and touches nothing sensitive."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "flutter_lints",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "configuration",
+          "sourceId": "analysis_options.yaml",
+          "description": "include: package:flutter_lints/flutter.yaml",
+          "timestamp": "2026-08-30T23:03:53.577878",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "An agreed ruleset settles style arguments once, so reviews can be about substance.",
+      "consequences": "Code that breaks the rules fails analysis.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Status moved from Possible to Supported (28% confidence, 1 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "runtime:version",
+      "decisionId": "dec_81d7402",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "The project is pinned to Dart SDK >=3.0.0 <4.0.0",
+      "summary": "Anyone building this needs Dart SDK >=3.0.0 <4.0.0. Fixing the version keeps the build identical on every machine instead of drifting with whatever happens to be installed.",
+      "type": "Project Configuration",
+      "slot": "runtime-version",
+      "subject": "Dart SDK >=3.0.0 <4.0.0",
+      "dimension": "configuration",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.28,
+      "confidencePercent": 28,
+      "risk": "low",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "Dart SDK >=3.0.0 <4.0.0",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "configuration",
+          "sourceId": "pubspec.yaml",
+          "description": "sdk: '>=3.0.0 <4.0.0'",
+          "timestamp": "2026-08-30T23:03:53.580398",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [
+        "pubspec.yaml"
+      ],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "An unpinned runtime is a build that works until someone upgrades their machine.",
+      "consequences": "Raising it drops anyone still on the older runtime.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Status moved from Possible to Supported (28% confidence, 1 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "deps:package-manager",
+      "decisionId": "dec_3fb237b2",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Packages are installed with pub",
+      "summary": "pubspec.lock is committed, which locks every package to an exact version. Everyone installing gets the same tree, so a build cannot break because someone picked up a newer release.",
+      "type": "Dependency",
+      "slot": "package-manager",
+      "subject": "pub",
+      "dimension": "configuration",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.28,
+      "confidencePercent": 28,
+      "risk": "low",
+      "riskReasons": [
+        "No tests cover it, so a regression would go unnoticed."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "pub",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "configuration",
+          "sourceId": "pubspec.lock",
+          "description": "Lockfile committed to the repository.",
+          "timestamp": "2026-08-30T23:03:53.581904",
+          "relevance": 1.0,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [
+        "pubspec.lock"
+      ],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "A committed lockfile is what makes an install reproducible.",
+      "consequences": "Switching package manager means regenerating the lockfile and re-resolving every dependency.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Status moved from Possible to Supported (28% confidence, 1 supporting observations)"
+        }
+      ]
+    },
+    {
+      "key": "deps:version-policy",
+      "decisionId": "dec_33eeed38",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "Dependency versions are allowed to move up",
+      "summary": "7 of 7 dependencies use a range, so a fresh install picks up compatible newer releases. Current, but two machines can resolve differently.",
+      "type": "Dependency",
+      "slot": "version-policy",
+      "subject": "ranges",
+      "dimension": "configuration",
+      "status": "candidate",
+      "statusLabel": "Possible",
+      "approvalStatus": "none",
+      "confidence": 0.16,
+      "confidencePercent": 16,
+      "risk": "low",
+      "riskReasons": [
+        "The evidence is still thin, so it may not be settled."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "ranges",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "manifest",
+          "sourceId": "pubspec.yaml",
+          "description": "7 flexible, 0 exact.",
+          "timestamp": "2026-08-30T23:03:53.581904",
+          "relevance": 0.8,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 1,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Ranges keep the project current without manual work.",
+      "consequences": "A breaking patch release can reach the project without a code change.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Confidence changed to 16% as evidence grew to 1 observations"
+        }
+      ]
+    },
+    {
+      "key": "infra:platforms",
+      "decisionId": "dec_1fc65967",
+      "projectId": "e:\\kravinn whole frontend\\kravinn\\mobile",
+      "title": "The app ships to 6 platforms",
+      "summary": "It is built for Android, iOS, Web, Windows, macOS, Linux. Each has its own build folder in the repository, so any change has to keep working on all of them.",
+      "type": "Infrastructure",
+      "slot": "platform-targets",
+      "subject": "Android, iOS, Web, Windows, macOS, Linux",
+      "dimension": "configuration",
+      "status": "supported",
+      "statusLabel": "Supported",
+      "approvalStatus": "none",
+      "confidence": 0.27,
+      "confidencePercent": 27,
+      "risk": "medium",
+      "riskReasons": [
+        "It affects infrastructure."
+      ],
+      "createdAt": "2026-08-30T23:03:53.591993",
+      "updatedAt": "2026-08-30T23:06:06.953296",
+      "detectedAt": "2026-08-30T23:03:53.591993",
+      "lastVerifiedAt": null,
+      "createdBy": "Kravinn decision engine",
+      "actorType": "engine",
+      "currentState": "Android, iOS, Web, Windows, macOS, Linux",
+      "previousState": "",
+      "evidence": [
+        {
+          "sourceType": "filesystem",
+          "sourceId": "android",
+          "description": "Android build target.",
+          "timestamp": "2026-08-30T23:03:53.582905",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "ios",
+          "description": "iOS build target.",
+          "timestamp": "2026-08-30T23:03:53.582905",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "web",
+          "description": "Web build target.",
+          "timestamp": "2026-08-30T23:03:53.582905",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "windows",
+          "description": "Windows build target.",
+          "timestamp": "2026-08-30T23:03:53.582905",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "macos",
+          "description": "macOS build target.",
+          "timestamp": "2026-08-30T23:03:53.582905",
+          "relevance": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "sourceType": "filesystem",
+          "sourceId": "linux",
+          "description": "Linux build target.",
+          "timestamp": "2026-08-30T23:03:53.582905",
+          "relevance": 0.6,
+          "confidence": 1.0
+        }
+      ],
+      "evidenceCount": 6,
+      "affectedFiles": [],
+      "affectedModules": [],
+      "affectedDependencies": [],
+      "affectedTests": [],
+      "relatedCommits": [],
+      "alternatives": [],
+      "reasoningSummary": "Supporting more platforms widens reach and widens the surface every change has to survive.",
+      "consequences": "A platform-specific API cannot be used without a fallback for the others.",
+      "recommendation": "",
+      "supersedesDecisionId": null,
+      "supersededByDecisionId": null,
+      "history": [
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "First detected in the project"
+        },
+        {
+          "at": "2026-08-30T23:03:53.591993",
+          "event": "Status moved from Possible to Supported (27% confidence, 6 supporting observations)"
+        }
+      ]
+    }
+  ]
+}

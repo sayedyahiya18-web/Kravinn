@@ -1,0 +1,35 @@
+[
+  {
+    "request_id": "req_8921",
+    "agent_id": "deepseek_harness",
+    "session_id": "session_123",
+    "tool": "shell",
+    "action": "npm install",
+    "created_at": "2026-08-28T14:25:30.000Z",
+    "execution_status": "PENDING"
+  },
+  {
+    "request_id": "req_real_1787907561598",
+    "agent_id": "deepseek_harness",
+    "session_id": "session_dsh_01",
+    "tool": "Bash",
+    "action": "npm install bcrypt",
+    "created_at": "2026-08-28T08:59:21.598Z",
+    "execution_status": "APPROVED",
+    "decision": "allow",
+    "decision_at": "2026-08-28T08:59:43.228Z",
+    "device_id": "mobile_device_auth_CPH2707"
+  },
+  {
+    "request_id": "req_pipeline_9981",
+    "agent_id": "deepseek_harness",
+    "session_id": "session_dsh_01",
+    "tool": "Bash",
+    "action": "npm install bcrypt",
+    "created_at": "2026-08-28T09:05:04.962Z",
+    "execution_status": "APPROVED",
+    "decision": "allow",
+    "decision_at": "2026-08-28T09:05:05.669Z",
+    "device_id": "mobile_device_auth"
+  }
+]

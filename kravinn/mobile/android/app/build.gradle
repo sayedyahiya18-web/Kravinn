@@ -1,0 +1,87 @@
+plugins {
+    id "com.android.application"
+    // START: FlutterFire Configuration
+    id 'com.google.gms.google-services'
+    // END: FlutterFire Configuration
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+// Signing credentials, if this machine has them. Absent on a fresh clone and on
+// CI, and that is fine — only release builds need them.
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withReader('UTF-8') { keystoreProperties.load(it) }
+}
+
+android {
+    namespace = "app.kravinn.mobile"
+    // Pinned rather than inherited: Flutter 3.24 still defaults to 34.
+    // 36 rather than 35 because flutter_secure_storage is itself compiled
+    // against 36, and an app has to compile against at least what its
+    // dependencies do. Compiling against 36 is what needs AGP 8.9 or newer.
+    // This is not the same number as targetSdk below, and does not need to be:
+    // compileSdk is which APIs are visible, targetSdk is which behaviours the
+    // app opts into.
+    compileSdk = 36
+    ndkVersion = "27.0.12077973"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    defaultConfig {
+        // Chosen once and never changeable after the first publish. Firebase
+        // registers this exact package name in google-services.json, so the
+        // two move together — see RELEASE.md, and the test that checks they
+        // still agree.
+        applicationId = "app.kravinn.mobile"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        // firebase_auth requires 23; Flutter's default is 21, so this is
+        // pinned rather than inherited. It drops Android 5.x devices.
+        minSdk = 23
+        // Play rejects a new app or an update targeting less than 35.
+        targetSdk = 35
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    signingConfigs {
+        release {
+            // Read from android/key.properties, which is deliberately not in the
+            // repository: a keystore and its password are credentials, and
+            // losing them means never being able to update the app on Play
+            // again. See RELEASE.md for the keytool command that creates them.
+            if (keystoreProperties.containsKey('storeFile')) {
+                storeFile = file(keystoreProperties['storeFile'])
+                storePassword = keystoreProperties['storePassword']
+                keyAlias = keystoreProperties['keyAlias']
+                keyPassword = keystoreProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Signed properly when key.properties is present. Without it the
+            // debug key is used so `flutter run --release` still works on this
+            // machine — but Play rejects a debug-signed upload, which is the
+            // point: a real release cannot happen by accident.
+            signingConfig = keystoreProperties.containsKey('storeFile')
+                ? signingConfigs.release
+                : signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}

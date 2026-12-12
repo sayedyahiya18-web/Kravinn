@@ -1,0 +1,14 @@
+[
+  {
+    "id": "req_pipeline_9981",
+    "request_id": "req_pipeline_9981",
+    "agent_id": "deepseek_harness",
+    "tool": "Bash",
+    "command": "npm install bcrypt",
+    "status": "APPROVED",
+    "timestamp": "2026-08-28T09:05:04.962Z",
+    "handled_by_adapter": true,
+    "decision": "allow",
+    "decision_at": "2026-08-28T09:05:05.676Z"
+  }
+]

@@ -1,0 +1,577 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #030304;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.06);
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 3.5rem;
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
+    radial-gradient(circle at 50% 0%, rgba(120, 119, 198, 0.05) 0%, transparent 50%);
+}
+
+/* Header Navbar */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 10;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: #fff;
+}
+
+.brand-logo-icon {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.version-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #9ca3af;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  backdrop-filter: blur(12px);
+}
+
+/* Hero Container */
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 3.5rem auto;
+  max-width: 820px;
+  z-index: 10;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #828898;
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+}
+
+.hero-headline {
+  font-size: 3.65rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  margin-bottom: 1.35rem;
+}
+
+.hero-headline span {
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #9ca3af;
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+}
+
+/* Download Action Button */
+.cta-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.primary-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 0.98rem;
+  font-weight: 700;
+  padding: 0.9rem 2.2rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 24px rgba(255, 255, 255, 0.12);
+}
+
+.primary-download-btn:hover {
+  transform: translateY(-1px);
+  background-color: #f4f4f5;
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.2);
+}
+
+.primary-download-btn:active {
+  transform: translateY(0);
+}
+
+.specs-subtext {
+  font-size: 0.76rem;
+  color: #6b7280;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Secondary Platform Badges */
+.platforms-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #d4d4d8;
+  backdrop-filter: blur(16px);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.platform-badge:hover {
+  background: var(--glass-hover);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.badge-tag {
+  color: #6b7280;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  margin-left: 0.15rem;
+}
+
+/* Footer Banner */
+.site-footer {
+  max-width: 820px;
+  margin: 0 auto;
+  width: 100%;
+  z-index: 10;
+}
+
+.wifi-banner-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  background: rgba(18, 18, 22, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 1.25rem 1.6rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.wifi-icon {
+  color: #9ca3af;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.wifi-banner-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #9ca3af;
+}
+
+.wifi-banner-text strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Download not published yet - shown as unavailable rather than as a live
+   button that silently does nothing. */
+.primary-download-btn.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.platform-badge.is-unavailable {
+  opacity: 0.5;
+}
+
+/* Verifying the download. Collapsed to one quiet line by default: the
+   checksum is the only part of the security story a visitor cannot check for
+   themselves, but almost nobody arriving to download an app wants a 64
+   character hash in their face. */
+.verify-wrap {
+  margin-top: 1.75rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+.verify-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.1rem;
+  background: none;
+  border: 0;
+  color: #6b7280;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.verify-toggle:hover {
+  color: #9ca3af;
+}
+
+.verify-toggle svg:last-child {
+  transition: transform 0.2s ease;
+}
+
+.verify-toggle svg:last-child.is-open {
+  transform: rotate(180deg);
+}
+
+.verify-body {
+  margin-top: 0.7rem;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  text-align: left;
+}
+
+.verify-body p {
+  margin: 0 0 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #9ca3af;
+}
+
+.verify-hash-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.verify-hash {
+  flex: 1 1 300px;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  color: #a1a1aa;
+  /* A sha-256 has no spaces to break on, so it is told where it may. */
+  overflow-wrap: anywhere;
+}
+
+.verify-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  color: #d4d4d8;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.verify-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.verify-command {
+  display: block;
+  margin-top: 0.55rem;
+  padding: 0.42rem 0.6rem;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  color: #71717a;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Shown after the download starts. Two lines, not a disclaimer wall - and
+   crucially not before somebody has decided to download anything. */
+.afterdownload-card {
+  width: 100%;
+  max-width: 480px;
+  margin: 1.5rem auto 0;
+  padding: 0.9rem 1.05rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  text-align: left;
+}
+
+.afterdownload-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.afterdownload-card ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.05rem;
+}
+
+.afterdownload-card li {
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #9ca3af;
+}
+
+.afterdownload-card li:last-child {
+  margin-bottom: 0;
+}
+
+.afterdownload-card em {
+  color: #e4e4e7;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* The zip fallback. Quiet on purpose: it is the worse experience and only
+   exists for people whose browser refused the installer. */
+.zip-fallback {
+  display: inline-block;
+  margin-top: 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #6b7280;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.15);
+  text-underline-offset: 3px;
+  transition: color 0.16s ease;
+}
+
+.zip-fallback:hover {
+  color: #9ca3af;
+}
+
+/* Responsive queries */
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding: 1.5rem 1.25rem;
+  }
+  .hero-headline {
+    font-size: 2.4rem;
+  }
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+  .platforms-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  .platform-badge {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .verify-hash-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .verify-copy-btn {
+    justify-content: center;
+  }
+}
+
+/* Footer legal link. Quiet by design — it should be findable, not promoted. */
+.site-legal {
+  margin-top: 1.5rem;
+  text-align: center;
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+}
+
+.site-legal a {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-legal a:hover {
+  color: rgba(255, 255, 255, 0.8);
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Both halves of Kravinn, side by side.
+   The PC app and the phone app are equally necessary — neither works without
+   the other — so neither is the primary button and neither is a footnote. */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 2rem;
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+}
+
+.app-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: #d4d4d8;
+}
+
+.app-card-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.app-card-head p {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.app-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 24px rgba(255, 255, 255, 0.1);
+}
+
+.app-card-btn:hover {
+  transform: translateY(-1px);
+  background-color: #f4f4f5;
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.18);
+}
+
+.app-card-btn:active {
+  transform: translateY(0);
+}
+
+/* A build that does not exist is shown as unavailable, never as a live button
+   that goes nowhere. */
+.app-card-btn.is-disabled {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #6b7280;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.app-card-meta {
+  font-size: 0.74rem;
+  color: #6b7280;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 720px) {
+  .apps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

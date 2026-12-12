@@ -1,0 +1,15 @@
+Copyright (c) 2026 Kravinn
+
+All rights reserved.
+
+This software and its source code are proprietary. No permission is granted to
+copy, modify, distribute, sublicense or use this software except as expressly
+agreed in writing with the copyright holder.
+
+The fonts bundled under mobile/assets/google_fonts and
+desktop_app/assets/google_fonts are not covered by this notice. They are
+licensed separately under the SIL Open Font License, version 1.1; the licence
+text is included alongside them as OFL.txt.
+
+Third-party packages used by this software remain under their own licences. See
+THIRD_PARTY_NOTICES.md.

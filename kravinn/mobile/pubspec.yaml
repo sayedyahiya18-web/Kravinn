@@ -1,0 +1,50 @@
+name: kravinn
+description: Kravinn mobile app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.5
+  video_player: ^2.9.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/kravinn-k.png
+    # The narrated setup walkthrough shown in Setup. Bundled, never streamed.
+    - assets/video/kravinn_setup.mp4
+
+  # Bundled so nothing is fetched at runtime. Inter is the app's typeface
+  # (SF Pro is licensed for Apple platforms only); Inter Display is its cut
+  # for large sizes. Licence: assets/fonts/inter/LICENSE.txt (SIL OFL 1.1).
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Regular.ttf
+        - asset: assets/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/inter/Inter-Bold.ttf
+          weight: 700
+    - family: Inter Display
+      fonts:
+        - asset: assets/fonts/inter/InterDisplay-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/inter/InterDisplay-Bold.ttf
+          weight: 700
+    # The original lowercase "kravinn" wordmark.
+    - family: Space Grotesk
+      fonts:
+        - asset: assets/google_fonts/SpaceGrotesk-Bold.ttf
+          weight: 700

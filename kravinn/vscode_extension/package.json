@@ -1,0 +1,99 @@
+{
+  "name": "kravinn",
+  "displayName": "Kravinn",
+  "description": "Watch what AI coding agents do to your project, from your phone. Kravinn serves the open workspace to a paired phone over your own network - no account, no cloud, nothing leaves the two devices.",
+  "version": "0.1.0",
+  "publisher": "kravinn",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#030304",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Kravinn reads files from a real folder on disk."
+    },
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Kravinn reads the workspace and runs git in it, so it waits until the workspace is trusted."
+    }
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "monitoring",
+    "telemetry"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "kravinn.pair",
+        "title": "Kravinn: Pair a phone",
+        "category": "Kravinn"
+      },
+      {
+        "command": "kravinn.stop",
+        "title": "Kravinn: Stop serving this workspace",
+        "category": "Kravinn"
+      },
+      {
+        "command": "kravinn.disconnect",
+        "title": "Kravinn: Disconnect the paired phone",
+        "category": "Kravinn"
+      }
+    ],
+    "configuration": {
+      "title": "Kravinn",
+      "properties": {
+        "kravinn.port": {
+          "type": "number",
+          "default": 8080,
+          "description": "Port the phone connects to on this machine."
+        },
+        "kravinn.serveOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Start serving the workspace as soon as a window opens. Off by default: Kravinn reads nothing until you ask it to."
+        },
+        "kravinn.shareChangedFilesForLessons": {
+          "type": "boolean",
+          "default": false,
+          "description": "Let your paired phone read this workspace's source files, a batch at a time, so its Learn tab can explain the codebase. Files are scrubbed for keys first; credential files, assets and dependency folders are never sent. Off by default."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./ --noEmit",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --minify",
+    "test": "tsc -p tsconfig.test.json && node --test \"out/test/**/*.test.js\"",
+    "vscode:prepublish": "npm run compile && npm test && npm run bundle",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.0",
+    "esbuild": "^0.24.0"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "selfsigned": "^2.4.1"
+  }
+}

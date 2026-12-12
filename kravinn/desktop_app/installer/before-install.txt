@@ -1,0 +1,20 @@
+What Kravinn does on this computer
+
+Kravinn reads a project folder that you choose, and shows it on your phone.
+
+  - It reads file names, sizes, line counts, imports, TODO notes, dependency
+    files and git history from the folder you pick. It asks before it reads
+    anything, and it reads nothing until you choose a folder.
+
+  - Your code is never sent anywhere. Your phone receives names and counts,
+    not the contents of your files, and only over your own network.
+
+  - Kravinn listens on port 8080 so your phone can reach it. Windows Firewall
+    will ask for permission the first time. Allow it on private networks; it
+    does not need public ones.
+
+  - The connection is encrypted, and your phone will only talk to this
+    computer. You approve each device from Kravinn before it can connect.
+
+This build is not code-signed yet, so Windows may have warned you that the
+publisher is unrecognised.
